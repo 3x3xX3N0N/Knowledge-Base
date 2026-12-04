@@ -1,0 +1,48 @@
+# Start here
+
+> Status as of 2026-12-03 · Sources: all 24 Pick-Your-AI repos + the Dec 1 all-hands · Visibility: private-derived
+
+**Pick Your AI** is a volunteer, open-source "PCPartPicker for AI". It helps people put together a complete AI stack (models, hardware, hosting, tools and apps) and check that the parts are compatible and what they cost. The team plans to form a nonprofit (likely around Q1 2027; it does not exist yet). It is aiming to demo working iPhone and Android apps at **CES, Jan 6–9 2027**.
+
+This folder is the Knowledge Hub's plain-language map of the project. It summarizes and links to the original docs; it does not replace them. See [CONVENTIONS.md](CONVENTIONS.md).
+
+## Where to go
+
+| If you want to… | Read |
+|---|---|
+| Know who leads what | [people-and-owners/](people-and-owners/README.md) |
+| See what was decided | [decisions/](decisions/README.md) · [Dec 1 all-hands](decisions/2026-12-02-all-hands.md) |
+| Catch up on meetings | [meetings/](meetings/README.md) · weekly, Tuesdays 7 PM ET on Discord |
+| Plan for CES | [events/ces-2027.md](events/ces-2027.md) |
+| Understand how the product is built | [product/](product/README.md): data contract, pipeline, schema, website, hardware |
+| Help with the phone apps | [mobile/](mobile/README.md) · [CES demo gap](mobile/ces-demo-gap.md) |
+| Know what the catalog covers | [catalog/](catalog/README.md) · [evidence rules](catalog/evidence-rules.md) |
+| Follow money and the nonprofit | [funding/](funding/README.md) |
+| Start contributing | [community/how-to-contribute.md](community/how-to-contribute.md) · [communication](community/communication.md) |
+| Find a specific original doc | [CONTENT-MAP.md](CONTENT-MAP.md) |
+| Decode jargon | [glossary.md](glossary.md) |
+
+## The state of things, in short
+
+- **The docs are rigorous but written for maintainers and AI agents.** They are heavy on process and light on newcomer guidance, and most were last updated in mid-to-late October 2026.
+- **Product:** the shared data contract (v1) is frozen. The website is a preview running on synthetic data. The ingestion pipeline, database and API are planned but not built. The schema, hardware, data-quality and voice-builder repos are new scaffolds. → [product/](product/README.md)
+- **Mobile:** neither app has a signed, installable build. Both run only on sample data, and no CES plan exists in the repos. → [mobile/ces-demo-gap.md](mobile/ces-demo-gap.md)
+- **Catalog:** the research repo has 124 component proposals, all unverified. The applications, datasets and papers directories have essentially no published entries yet. → [catalog/](catalog/README.md)
+- **Funding:** no grant has been submitted yet. Sponsor tiers were floated but not decided, and the nonprofit is not formed. → [funding/](funding/README.md)
+- **The Dec 1 decisions are not written down in any repo yet.** They are recorded here only.
+
+## Open problems found in the Dec 3 review
+
+Things to raise with owners. Nothing here has been changed in the repos.
+
+1. **The raw all-hands transcript is publicly reachable** through a removed commit in the public website repo. An org admin should ask GitHub Support to purge it.
+2. **The Security link in every repo's nav bar 404s.** The org `.github` repo has no `SECURITY.md`.
+3. **Public READMEs link private `internal-discussion` issues** (schema #19, voice-builder #44), and an example file in `ai-usage-ledger-skill` contains a real work email.
+4. **GitHub Discussions are enabled on only 3 repos** (android, education, internal-discussion), although "suggestions go in Discussions" was agreed.
+5. **Database and API ownership is described three different ways** across the pipeline, schema and website docs. → [product/](product/README.md)
+6. **Some docs have gone stale:** research still points to the old `pickyour.ai` mobile issues, the website's roster predates the Dec 1 leads, and the papers and applications READMEs lag behind their own repos.
+7. **The Knowledge Hub has no owner or task** in the Dec 1 action items.
+
+## Keeping this current
+
+The originals change. When you update a page, change its status date and check the originals it links to. The sync in `~/work/kimi-desk/pickai-viz` keeps the clones current. Turn off any Obsidian formatter in this vault, or it will rewrite the clones and block sync.
