@@ -1,8 +1,8 @@
 # iPhone / iPad app
 
-> Status as of 2026-12-03 · Sources: pick-your-ai-apple, pick-your-ai-research, Dec 2 all-hands · Visibility: private-derived
+> Status as of 2026-12-04 (code checked) · Sources: pick-your-ai-apple, pick-your-ai-research, Dec 1 all-hands · Visibility: private-derived
 
-**Lead:** —ARI— (Dec 2 all-hands). The repo docs do not name a person as lead.
+**Lead:** —ARI— (Dec 1 all-hands). The repo docs do not name a person as lead.
 
 **Tracking:** GitHub [Project 5](https://github.com/orgs/Pick-Your-AI/projects/5) and the program issue [pick-your-ai-apple#1](https://github.com/Pick-Your-AI/pick-your-ai-apple/issues/1). The issue map is in [docs/acceptance/README.md](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/docs/acceptance/README.md).
 
@@ -16,27 +16,28 @@ The plan has 18 epics and 110 work packages (129 issues), with IDs like `IOS-11.
 
 ## What exists today
 
-From the docs. Last dated 2026-10-30. The repo's last commit was on 2026-11-19.
+From the docs, checked against the code on 2026-12-04. Docs last dated 2026-10-30. The repo's last commit was on 2026-11-19.
 
-- **The app** ([App/README.md](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/App/README.md)): an unsigned SwiftUI app for **local draft notes and their revision history**. The docs say it has "no catalog, evaluation, snapshot export, account, remote sync or release configuration". Its bundle ID `invalid.pickyourai.localpreview` is for the simulator only.
-- **Swift packages** (code libraries, not yet wired into the app screens):
-  - [PlannerCore](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerCore/README.md): client core
-  - [PlannerData](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerData/README.md): SQLite storage
-  - [PlannerTransfer](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerTransfer/README.md): reads the shared "frozen v1" files and compares configurations
-  - [PlannerCatalog](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerCatalog/README.md): catalog cache that accepts only sample ("synthetic") data. It refuses real data on purpose.
-  - PlannerUI
-  - [PlannerConformance](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerConformance/README.md): contract checks
+- **The app** ([App/README.md](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/App/README.md)): an unsigned SwiftUI app for **local draft notes and their revision history**. The docs say it has "no catalog, evaluation, snapshot export, account, remote sync or release configuration". You can create, duplicate, delete and auto-save drafts and restore an old revision. Its placeholder bundle ID `invalid.pickyourai.localpreview` and switched-off signing mean it runs in the simulator only.
+- **Swift packages** (code libraries). The app links only PlannerUI and PlannerData ([`pick-your-ai-apple/App/Planner.xcodeproj/project.pbxproj:L19-L25`](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/26e24e6a7a9510011b981ca117bae57c74420e00/App/Planner.xcodeproj/project.pbxproj#L19-L25)):
+  - PlannerUI: the draft list and editor screens. **Used by the app.** It also holds evaluation-report views that no app screen uses yet ([EVIDENCE_RENDERING.md](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerUI/EVIDENCE_RENDERING.md)).
+  - [PlannerData](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerData/README.md): SQLite storage. **Used by the app.**
+  - [PlannerCore](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerCore/README.md): client core. Compiled into the app through PlannerUI, but no screen uses it.
+  - [PlannerTransfer](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerTransfer/README.md): reads the shared "frozen v1" files, compares configurations and estimates costs. Not linked.
+  - [PlannerCatalog](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerCatalog/README.md): catalog cache that accepts only sample ("synthetic") data. It refuses real data on purpose. Not linked.
+  - [PlannerConformance](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/Packages/PlannerConformance/README.md): contract checks. Not linked.
+- **Contract:** the bundled schema files are identical to the research repo's contract v1.0.0, the same version Android bundles.
 - **CI on simulators** is unreliable:
   - Some runs launched the app on an iPhone simulator.
   - iPad launches and later runs timed out or failed.
   - A trial on a new runner started on 2026-10-30. Its result is not recorded in the docs.
-- **Progress:** 5 of 129 issues closed (#20, #22, #24, #25, #33) as of 2026-10-18.
+- **Progress:** the acceptance table marks 8 of 129 issues closed (#20, #22, #24, #25, #32, #33, #35, #36). Its headline still says 5, from a read on 2026-10-18. The live GitHub count was not checked.
 
 **Not there yet:** catalog browsing in the app, compatibility checks, costs, comparison screens, export, signing, any real iPhone install, TestFlight and real data.
 
 ## How to build it (per the docs)
 
-You need **a Mac** with **Xcode 16.4 (build 16F6)** installed at `/Applications/Xcode_16.4.app`. The command-line tools alone are not enough. Open Xcode once to finish setup. Then run these from the repo root:
+You need **a Mac**. The docs pin **Xcode 16.4 (build 16F6)** at `/Applications/Xcode_16.4.app` for package tests. The command-line tools alone are not enough. Open Xcode once to finish setup. Then run these from the repo root:
 
 ```sh
 python3 App/scripts/toolchain.py -- swift test --package-path Packages/PlannerUI
@@ -44,7 +45,7 @@ python3 App/scripts/toolchain.py -- xcodebuild -project App/Planner.xcodeproj -s
 python3 App/scripts/toolchain.py -- python3 App/scripts/simulator-smoke.py
 ```
 
-`toolchain.py` stops with exit code 2 if your Xcode version does not match exactly. CI also uses Xcode 26.3 for simulator runs.
+`toolchain.py` stops with exit code 2 if your Xcode version does not match exactly. The third command differs from CI: CI runs the app's simulator build and launch checks under **Xcode 26.3** (build 17C529, iOS SDK 26.2) ([`pick-your-ai-apple/.github/workflows/native-ui.yml:L123`](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/26e24e6a7a9510011b981ca117bae57c74420e00/.github/workflows/native-ui.yml#L123), [`pick-your-ai-apple/App/submission-toolchain.json:L3-L4`](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/26e24e6a7a9510011b981ca117bae57c74420e00/App/submission-toolchain.json#L3-L4)). Any TestFlight or App Store upload also needs Xcode 26 ([submission-sdk.md](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/docs/validation/submission-sdk.md)). For app and CES work, install both.
 
 Source: [App/README.md § Pinned toolchain](https://github.com/Pick-Your-AI/pick-your-ai-apple/blob/main/App/README.md#pinned-toolchain).
 

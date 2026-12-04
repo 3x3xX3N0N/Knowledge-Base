@@ -1,6 +1,6 @@
 # Voice builder
 
-> Status as of 2026-12-03 · Sources: pick-your-ai-voice-builder · Visibility: public
+> Status as of 2026-12-04 (code checked) · Sources: pick-your-ai-voice-builder, pick-your-ai-website · Visibility: public
 
 ## What it is
 
@@ -15,9 +15,9 @@ For each option it estimates speed, memory and running cost.
 
 ## What exists today
 
-- The repo has **only a README** (created 2026-12-02).
+- The repo has **only a README and a LICENSE** (README created 2026-12-02, LICENSE added 2026-12-03).
 - The prototype code lives in **website pull request #365**, branch `demo/voice-builder`. The README says it "will move here", with no date given.
-- This prototype could not be inspected: it is in a pull request, not in the website docs, and the clone holds only Markdown. Nothing in the website repo mentions it.
+- This prototype could not be inspected: it is in a pull request, not on the website's `main` branch. A full code check of website `main` on 2026-12-04 found no voice-builder code or mention.
 
 ## Planned work
 

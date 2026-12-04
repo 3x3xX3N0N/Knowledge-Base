@@ -1,6 +1,6 @@
 # Cloud agents
 
-> Status as of 2026-12-03 · Sources: pick-your-ai-cloud-agents, Dec 2 all-hands · Visibility: private-derived
+> Status as of 2026-12-04 (code checked) · Sources: pick-your-ai-cloud-agents, Dec 1 all-hands · Visibility: private-derived
 
 ## What it is
 
@@ -8,13 +8,13 @@ Research and planning on **cloud agent platforms**: agent SDKs, managed runtimes
 
 ## What exists today
 
-- A repo of contributor files only (README, CONTRIBUTING, AGENTS.md, SUPPORT). The README says: "Implementation, provider evaluations, and the delivery backlog **have not started**."
+- A repo of contributor files only: README, CONTRIBUTING, AGENTS.md, SUPPORT, a LICENSE (added 2026-12-03), issue and PR templates and branding assets. CONTRIBUTING says there is "no application, build process, or test suite" ([CONTRIBUTING](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/blob/main/CONTRIBUTING.md)). The README says: "Implementation, provider evaluations, and the delivery backlog **have not started**."
 - Earlier agent research is in the research repo as T4 "Agents & Integrations" (research #24) and the coverage audit (research #509). The contract already has T4 kinds: `agent_framework`, `tool`, `mcp_server`, `memory_store` and `integration`.
 - GitHub team "Cloud Agents" and Project #12 exist.
 
 ## Who leads
 
-**oxferd** is listed as the initial delegated maintainer. At the Dec 2 all-hands, **possum[👽]** took on exploring **verifiable agent evidence**. No repo document records that yet, and it is unclear whether that work lives here.
+**oxferd** is listed as the initial delegated maintainer. At the Dec 1 all-hands, **possum[👽]** took on exploring **verifiable agent evidence**. No repo document records that yet, and it is unclear whether that work lives here.
 
 ## Open problems
 

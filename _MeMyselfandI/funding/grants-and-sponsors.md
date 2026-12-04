@@ -1,6 +1,6 @@
 # Grants and sponsors
 
-> Status as of 2026-12-03 · Sources: pick-your-ai-sustainability, pick-your-ai-research (monetization study), Dec 2 all-hands · Visibility: private-derived
+> Status as of 2026-12-04 (code checked) · Sources: pick-your-ai-sustainability, pick-your-ai-research (monetization study), Dec 1 all-hands · Visibility: private-derived
 
 ## Where the pipeline stands
 
@@ -15,7 +15,7 @@ The sustainability repo tracks every funding idea through stages. As of its last
 
 Source: [funding pipeline](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding-pipeline.md). "Verified" means the research is done. It does not mean the project is eligible or will get anything.
 
-Examples of programs researched: AI provider research-credit programs (OpenAI, Anthropic, Google Gemini, Groq), cloud credits (AWS, Azure), Hugging Face community GPUs, NLnet, GitHub Secure Open Source Fund, GitHub Sponsors, CodeRabbit, and fiscal hosts. One upcoming dated deadline is NSF "Pathways to Enable Secure Open-Source Ecosystems" (NSF 26-506), 2027-03-02 (source-listed, not checked since October). The NLnet deadlines (2026-11-03) have passed ([dashboard](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/dashboard.md)).
+Examples of programs researched: AI provider research-credit programs (OpenAI, Anthropic, Google Gemini, Groq), cloud credits (AWS, Azure), Hugging Face community GPUs, NLnet, GitHub Secure Open Source Fund, GitHub Sponsors, CodeRabbit, and fiscal hosts. One upcoming dated deadline is NSF "Pathways to Enable Secure Open-Source Ecosystems" (NSF 26-506), 2027-03-02. It is listed but **not researched**: its research file never reached the main branch, and the record has no reviewer ([2026-11-01 status index](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/workstreams/epic-status-20261101.md)). A workflow re-checks the source links every 6 hours ([`pick-your-ai-sustainability/.github/workflows/source-freshness.yml:L4-L5`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/e65b31956ee98b31e453299438ea9412caa9f615/.github/workflows/source-freshness.yml#L4-L5)); a person last checked the facts on 2026-10-19. The NLnet deadlines (2026-11-03) have passed ([dashboard](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/dashboard.md)).
 
 **Main blocker:** most programs need a real applicant: a legal organization, a fiscal sponsor or an eligible person. That is why grant writing waits for [nonprofit formation](nonprofit-formation.md).
 
@@ -25,7 +25,7 @@ Examples of programs researched: AI provider research-credit programs (OpenAI, A
 - [Reusable grant narrative](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/grant-narrative-draft.md): still has bracketed placeholders (amount, applicant).
 - [Twelve-month operating budget](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding/operating-budget.md) and [needs assessment](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding/needs-assessment.md): planning scenarios, not an adopted budget.
 
-**Lead:** T-dawg, once the nonprofit is formed (Dec 2 all-hands). The repo does not name him yet.
+**Lead:** T-dawg, once the nonprofit is formed (Dec 1 all-hands). The repo does not name him yet.
 
 ## Donations
 
@@ -35,11 +35,11 @@ Examples of programs researched: AI provider research-credit programs (OpenAI, A
 
 ## Sponsors: the tier idea vs the ethics drafts
 
-**Floated on Dec 2, not decided:** sponsor tiers where a company pays for placement for N months. Mark leads sales and sponsor pitches.
+**Floated on Dec 1, not decided:** sponsor tiers where a company pays for placement for N months. Mark leads sales and sponsor pitches.
 
 **What the drafts already say** (proposals, not adopted policy):
 
-1. **Money never buys results.** Sponsorship "cannot buy favorable compatibility outcomes, rankings, benchmark choices, research conclusions, deletion of adverse findings or exclusion of a competing technology" ([neutrality policy draft](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/policies/vendor-neutrality-and-sponsorship-ethics-draft.md)).
+1. **Money never buys results.** Sponsorship "cannot buy favorable compatibility outcomes, rankings, benchmark choices, research conclusions, deletion of adverse findings or exclusion of a competing technology" ([sponsorship ethics draft](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/sponsorship-ethics-draft.md), line 5). The [neutrality policy draft](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/policies/vendor-neutrality-and-sponsorship-ethics-draft.md) says the same in other words.
 2. **No sponsor veto.** Sponsors may correct factual errors through the same process as anyone else.
 3. **Label sponsored things separately** from organic comparisons. The market research says a sponsored slot must sit apart from the ranked list, with a clear label ([monetization study](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/research/market/monetization.md)).
 4. **No priced tiers yet.** All six support models (M01-M06) deliberately leave amounts blank. The closest fit to "placement for N months" is **M04, bounded acknowledgment**: a factual name or logo listing for a set term. It has no praise, endorsement, click guarantees or say over how competitors are shown ([support models draft](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding/ethical-sponsorship-models-draft.md)).
@@ -59,4 +59,4 @@ Examples of programs researched: AI provider research-credit programs (OpenAI, A
 - Adopt the neutrality policy draft as real policy (needs an organization to adopt it).
 - Decide whether tiers exist, at what prices, and where placement may appear.
 - Who can sign sponsor agreements and receive funds before and after formation.
-- Write the Dec 2 decisions into the sustainability repo.
+- Write the Dec 1 decisions into the sustainability repo.

@@ -1,6 +1,6 @@
 # Papers directory
 
-> Status as of 2026-12-03 · Sources: pick-your-ai-papers · Visibility: public
+> Status as of 2026-12-04 (code checked) · Sources: pick-your-ai-papers · Visibility: public
 
 ## What it is
 
@@ -10,7 +10,7 @@
 
 | | Exists | Planned |
 | --- | --- | --- |
-| Records | **4 arXiv metadata proposals**: exact revisions plus a one-sentence summary each. All are **withheld** from production release ([proposals](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/catalog/proposals/README.md)). | A full scholarly catalog |
+| Records | **4 arXiv metadata proposals**: exact revisions plus a one-sentence summary each. All are **withheld** from production release, and each has rights status `unknown` ([proposals](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/catalog/proposals/README.md)). | A full scholarly catalog |
 | Graph | `research/graph.json`: 12 work/revision nodes and 8 identity links. It makes no author, affiliation or citation claims ([research README](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/research/README.md)). | Knowledge graph |
 | Audit | [Existing references](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/research/EXISTING_REFERENCES.md): a 2026-10-22 snapshot of the papers already cited in the research repo (61 arXiv IDs in a sample). The counts are now dated. | |
 | Plan | 165 issues (1 program, 20 epics, 144 work packages) in a 577 KB generated [BACKLOG](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/docs/BACKLOG.md) | |
@@ -18,7 +18,7 @@
 Caveats:
 
 - The README admits that the original enumeration "ended during item 02.05". Most of the backlog is therefore a model-proposed decomposition, not requested scope.
-- The README is stale. It says the foundation is "submitted in PR #166", but git shows #166 merged on 2026-10-23.
+- The README is stale. It says the foundation is "submitted in PR #166" ([README](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/README.md)), but #166 was merged on 2026-10-23 and the foundation (planning files and the 4 proposals) is on main.
 - The README says native assignees are empty, so no owner is recorded.
 - The last commit was on 2026-11-07.
 

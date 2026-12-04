@@ -1,6 +1,6 @@
 # How to contribute
 
-> Status as of 2026-12-03 · Sources: org-github-profile, pick-your-ai-leaderboard, pick-your-ai-education, pick-your-ai-volunteers, Dec 2 all-hands · Visibility: private-derived
+> Status as of 2026-12-04 (code checked) · Sources: org-github-profile, pick-your-ai-leaderboard, pick-your-ai-education, pick-your-ai-volunteers, Dec 1 all-hands · Visibility: private-derived
 
 ## A plain path for newcomers
 
@@ -45,6 +45,7 @@ From the org [CONTRIBUTING](https://github.com/Pick-Your-AI/.github/blob/main/CO
 - **No "good first issue" labels or mentoring path** are mentioned anywhere in the docs.
 - **Onboarding repos are empty.** [Education](https://github.com/Pick-Your-AI/pick-your-ai-education/blob/main/README.md) promises "contributor onboarding" and [volunteers](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/README.md) promises intake and placement; neither has content.
 - **Non-coding roles** (marketing, events, sales, writing) have no starting point.
-- **Security link broken.** Every repo's nav bar links to an org SECURITY.md that does not exist. Until it is added, use the [research repo's security policy](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/SECURITY.md), which the profile also points to.
+- **Security link broken.** The nav bars of 9 public repos (including `.github`, applications, sustainability, android and apple) link to an org SECURITY.md that does not exist. Research, website and papers link their own policy, which works. Until it is added, use the [research repo's security policy](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/SECURITY.md), which the profile also points to.
 - **Mixed signals on volunteer coordination.** The sustainability CONTRIBUTING sends volunteer coordination to the private `internal-discussion` repo, while a public volunteers repo also exists.
-- **The profile lists only six repos.** The org has more than 20, so many areas cannot be found from the front page.
+- **The profile lists only six repos.** The org has 24, so many areas cannot be found from the front page.
+- **Early-contributor sign-up is time-limited, and the docs do not say so.** The workflow that proposes new `early-contributors` members stops 30 days after the org's start date ([`.github/.github/workflows/early-contributors.yml:L50-L51`](https://github.com/Pick-Your-AI/.github/blob/8c27065622dfdefe9ab284abd0951c21c225e4a7/.github/workflows/early-contributors.yml#L50-L51), [`L79-L81`](https://github.com/Pick-Your-AI/.github/blob/8c27065622dfdefe9ab284abd0951c21c225e4a7/.github/workflows/early-contributors.yml#L79-L81)), and it only adds people when a maintainer runs it by hand. The window has probably closed (the start date is not in the files). Ask a maintainer how to join now.

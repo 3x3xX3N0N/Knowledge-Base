@@ -1,6 +1,6 @@
 # Datasets and benchmarks directory
 
-> Status as of 2026-12-03 · Sources: pick-your-ai-datasets · Visibility: public
+> Status as of 2026-12-04 (code checked) · Sources: pick-your-ai-datasets · Visibility: public
 
 ## What it is
 
@@ -16,7 +16,7 @@
 | Plan | 73 issues (1 program, 12 epics, 60 work packages), all in Backlog ([delivery plan](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/DELIVERY_PLAN.md), generated) | |
 | Vocabulary | Draft: 12 modalities and 7 categories, such as training corpus, evaluation benchmark and safety/red-team ([taxonomy](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/TAXONOMY.md)) | Approval under work package DATA-01.02 |
 
-The latest activity was on 2026-12-03, when PR #79 recorded acceptance of decisions DEC-006 and DEC-007. The README gives no dates.
+The latest activity was on 2026-12-03, when PR #79 was merged. Despite its branch name ("accept-dec-006-007"), it returned decisions DEC-006 and DEC-007 to `proposed`, with empty acceptance fields, until the required acceptance is actually evidenced ([governance](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md)). All seven decisions, DEC-001 to DEC-007, are `proposed` ([`pick-your-ai-datasets/planning/decision-register.json:L77-L84`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/7b4622c874113367c0c4f4acbdd557ed44414c50/planning/decision-register.json#L77-L84)). The README gives no dates.
 
 ## Docs worth reading
 

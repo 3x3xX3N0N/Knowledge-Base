@@ -1,6 +1,6 @@
 # Market research and marketing
 
-> Status as of 2026-12-03 · Sources: pick-your-ai-market, pick-your-ai-marketing, pick-your-ai-research · Visibility: public
+> Status as of 2026-12-04 (code checked) · Sources: pick-your-ai-market, pick-your-ai-marketing, pick-your-ai-research · Visibility: public
 
 Two repos have similar names but do different jobs.
 
@@ -8,7 +8,7 @@ Two repos have similar names but do different jobs.
 |---|---|---|
 | Question it answers | Who needs this, who are the competitors, how could it make money? | How do we tell people about it? |
 | Contents | Competitors and positioning, customers and demand, pricing and business models, product strategy | Brand kit, social media, PR, content, campaigns, community and events (planned) |
-| State today | Set up with a README and contribution rules; no research documents yet (in this Markdown-only copy) | **One-line README only.** Nothing else exists yet |
+| State today | Set up with a README, contribution rules and an MIT license; no research documents yet (confirmed in the full repo) | **One-line README and an MIT license only.** Nothing else exists yet |
 | Coordinated on | [Project #2](https://github.com/orgs/Pick-Your-AI/projects/2) | Nothing recorded |
 
 ## Market research
