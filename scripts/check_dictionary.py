@@ -32,7 +32,7 @@ ID_TERM = re.compile(r"^term\.[a-z0-9_]+(\.[a-z0-9_]+)+$")
 ID_UPPER = re.compile(r"^upper\.[A-Z][A-Za-z]+$")
 STATUSES = {"draft", "frozen", "deprecated"}
 REQUIRED = ("id", "pref_label", "definition", "status")
-SECTIONS = ("index", "glossary", "codeowners", "dictionary")
+SECTIONS = ("index", "glossary", "codeowners", "dictionary", "llms")
 HANDBACK = {"draft", "ready"}
 
 errors, notes = [], []

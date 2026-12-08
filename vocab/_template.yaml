@@ -1,15 +1,16 @@
 # Hand-back file: copy to vocab/<repo-name>.yaml and open a PR to Knowledge-Base.
 # Setting `handback: ready` and merging it "checks the ball back": the handback workflow ticks your repo
-# on the tracker (Knowledge-Base#5) and comments on the four epics.
-# Put "Closes Pick-Your-AI/<repo>#<n>" for your four issues in the PR body.
+# on the tracker (Knowledge-Base#5) and comments on the epics.
+# Put "Closes Pick-Your-AI/<repo>#<n>" for your five issues in the PR body.
 repo: pick-your-ai-example          # must equal the file name
 lead: "@Pick-Your-AI/lead-maintainers-example"
 handback: draft                     # draft | ready
-issues:                             # your repo's four hand-off issues
+issues:                             # your repo's five hand-off issues
   index: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/1
   glossary: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/2
   codeowners: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/3
   dictionary: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/4
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/5
 
 # Index: where this repo's vocabulary and source-of-truth files live.
 index:
@@ -34,5 +35,13 @@ freeze_request: []
 # CODEOWNERS: who must review changes to this file and to your terms.
 codeowners:
   - "@Pick-Your-AI/lead-maintainers-example"
+
+# llms.txt + injection inoculation (data-quality#9, Knowledge-Base#11)
+llms:
+  publishes_agent_readable: false   # site, API, data files or docs that agents read
+  llms_txt: ""                      # path or URL of this repo's llms.txt (or planned)
+  skills_reading_untrusted_text: [] # paths of skills/bots/prompts that read outside text
+  inoculation_adopted: false
+  fixture_candidates: []            # files/records that could carry injected text
 
 notes: ""
