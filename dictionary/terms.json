@@ -781,6 +781,49 @@
       "contract_refs": [
         "https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/15"
       ]
+    },
+    {
+      "id": "term.meta.roadmap",
+      "pref_label": "roadmap",
+      "alt_labels": [
+        "repo roadmap",
+        "org roadmap"
+      ],
+      "definition": "A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence.",
+      "datatype": "concept",
+      "measured_by": "vocab/<repo>.yaml local_docs.roadmap + roadmap: entries and Knowledge-Base#10",
+      "example": "ROADMAP.md -> consolidated in Knowledge-Base#10",
+      "not_to_confuse_with": [
+        "term.meta.index",
+        "term.meta.glossary",
+        "term.meta.dictionary"
+      ],
+      "broader": "upper.Document",
+      "status": "draft",
+      "contract_refs": [
+        "https://github.com/Pick-Your-AI/Knowledge-Base/issues/10"
+      ]
+    },
+    {
+      "id": "term.meta.agents_md",
+      "pref_label": "AGENTS.md",
+      "alt_labels": [
+        "agent instructions",
+        "repo agent guide"
+      ],
+      "definition": "The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules.",
+      "datatype": "concept",
+      "measured_by": "vocab/<repo>.yaml agents_md: block (path + references_kb_ssot)",
+      "example": "AGENTS.md referencing Pick-Your-AI/Knowledge-Base/dictionary/",
+      "not_to_confuse_with": [
+        "term.meta.llms_txt",
+        "term.meta.codeowners"
+      ],
+      "broader": "upper.Document",
+      "status": "draft",
+      "contract_refs": [
+        "https://github.com/Pick-Your-AI/Knowledge-Base/issues/11"
+      ]
     }
   ],
   "dictionary_version": "0.1.0-draft"

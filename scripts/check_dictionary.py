@@ -33,6 +33,8 @@ ID_UPPER = re.compile(r"^upper\.[A-Z][A-Za-z]+$")
 STATUSES = {"draft", "frozen", "deprecated"}
 REQUIRED = ("id", "pref_label", "definition", "status")
 SECTIONS = ("index", "glossary", "codeowners", "dictionary", "llms")
+LOCAL_DOCS = ("index", "glossary", "roadmap")
+ROADMAP_STATUSES = {"planned", "in_progress", "done"}
 HANDBACK = {"draft", "ready"}
 
 errors, notes = [], []
@@ -153,6 +155,37 @@ def check_vocab(all_ids):
         for i, e in enumerate(v.get("index") or []):
             if not e.get("path") or not e.get("what"):
                 err(f"{where} index[{i}]: needs path and what")
+        local_docs = v.get("local_docs")
+        if local_docs is not None:
+            if not isinstance(local_docs, dict):
+                err(f"{where}: local_docs must be a mapping with keys {LOCAL_DOCS}")
+            else:
+                for k in LOCAL_DOCS:
+                    if k in local_docs and not isinstance(local_docs[k], str):
+                        err(f"{where}: local_docs.{k} must be a repo-relative path string")
+        if v.get("handback") == "ready":
+            ld = local_docs if isinstance(local_docs, dict) else {}
+            missing_docs = [k for k in LOCAL_DOCS if not str(ld.get(k, "")).strip()]
+            if missing_docs:
+                err(f"{where}: handback ready requires local_docs entries for {', '.join(missing_docs)}")
+        for i, m in enumerate(v.get("roadmap") or []):
+            mw = f"{where} roadmap[{i}]"
+            if not isinstance(m, dict) or not m.get("milestone"):
+                err(f"{mw}: needs milestone")
+                continue
+            st = m.get("status")
+            if st and st not in ROADMAP_STATUSES:
+                err(f"{mw}: status must be one of {sorted(ROADMAP_STATUSES)}")
+        agents_md = v.get("agents_md")
+        if agents_md is not None:
+            if not isinstance(agents_md, dict):
+                err(f"{where}: agents_md must be a mapping")
+            else:
+                if not str(agents_md.get("path", "")).strip():
+                    err(f"{where}: agents_md.path must be a non-empty repo-relative path")
+                for bk in ("references_kb_ssot", "inoculation_adopted"):
+                    if bk in agents_md and not isinstance(agents_md[bk], bool):
+                        err(f"{where}: agents_md.{bk} must be boolean")
         if v.get("handback") == "ready" and not (v.get("terms") or v.get("index")):
             err(f"{where}: handback ready but no terms or index entries")
     return files
