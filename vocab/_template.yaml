@@ -1,0 +1,38 @@
+# Hand-back file: copy to vocab/<repo-name>.yaml and open a PR to Knowledge-Base.
+# Setting `handback: ready` and merging it "checks the ball back": the handback workflow ticks your repo
+# on the tracker (Knowledge-Base#5) and comments on the four epics.
+# Put "Closes Pick-Your-AI/<repo>#<n>" for your four issues in the PR body.
+repo: pick-your-ai-example          # must equal the file name
+lead: "@Pick-Your-AI/lead-maintainers-example"
+handback: draft                     # draft | ready
+issues:                             # your repo's four hand-off issues
+  index: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/1
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/2
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/3
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/4
+
+# Index: where this repo's vocabulary and source-of-truth files live.
+index:
+  - path: schemas/component.schema.json
+    what: JSON Schema for catalog components (field names = terms)
+
+# Glossary: terms this repo uses, each attached to an upper class from dictionary/upper.json.
+# Reuse an existing term.* ID when the meaning is the same; propose a new one only for a new meaning.
+terms:
+  - id: term.example.thing
+    label: thing
+    alt_labels: [thingy]
+    definition: Operational definition (unit, datatype, how it is measured).
+    unit: tokens                    # optional
+    upper: upper.Artifact
+    cite: README.md:12
+    not_to_confuse_with: []         # optional term IDs
+
+# Dictionary: term IDs you want frozen (published, meaning never changes) in the next dictionary version.
+freeze_request: []
+
+# CODEOWNERS: who must review changes to this file and to your terms.
+codeowners:
+  - "@Pick-Your-AI/lead-maintainers-example"
+
+notes: ""
