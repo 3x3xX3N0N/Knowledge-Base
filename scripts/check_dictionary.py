@@ -18,7 +18,7 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 try:
     import yaml
@@ -100,13 +100,35 @@ def check_refs(all_ids, concepts, path):
             err(f"{path} {cid}: deprecated_by -> unknown {d}")
 
 
+def is_repo_relative_path(val):
+    if not isinstance(val, str):
+        return False
+    s = val.strip()
+    if not s or "://" in s or "\\" in s or s.startswith("/"):
+        return False
+    if re.match(r"^[A-Za-z]:", s):
+        return False
+    parts = PurePosixPath(s).parts
+    if not parts or parts == (".",) or ".." in parts:
+        return False
+    return True
+
+
 def check_freeze(ref, path, head):
     base = load_base(ref, path)
     for c in base.get("concepts", []):
-        if c.get("status") != "frozen":
+        st = c.get("status")
+        if st not in ("frozen", "deprecated"):
             continue
         cid = c["id"]
         h = head.get(cid)
+        if st == "deprecated":
+            if h is None:
+                err(f"FREEZE {path} {cid}: deprecated concept removed (history is immutable)")
+            elif h != c:
+                changed = sorted(k for k in set(c) | set(h) if c.get(k) != h.get(k))
+                err(f"FREEZE {path} {cid}: deprecated concept changed ({', '.join(changed)})")
+            continue
         if h is None:
             err(f"FREEZE {path} {cid}: frozen concept removed (deprecate it instead)")
             continue
@@ -119,6 +141,8 @@ def check_freeze(ref, path, head):
             rest_c = {k: v for k, v in c.items() if k not in ("status", "deprecated_by")}
             if rest_h != rest_c:
                 err(f"FREEZE {path} {cid}: deprecation may only set status and deprecated_by")
+            elif h.get("deprecated_by") == cid:
+                err(f"FREEZE {path} {cid}: deprecated_by cannot reference itself")
         else:
             err(f"FREEZE {path} {cid}: frozen concept moved back to {h.get('status')}")
 
@@ -161,8 +185,12 @@ def check_vocab(all_ids):
                 err(f"{where}: local_docs must be a mapping with keys {LOCAL_DOCS}")
             else:
                 for k in LOCAL_DOCS:
-                    if k in local_docs and not isinstance(local_docs[k], str):
-                        err(f"{where}: local_docs.{k} must be a repo-relative path string")
+                    if k in local_docs:
+                        val = local_docs[k]
+                        if not isinstance(val, str):
+                            err(f"{where}: local_docs.{k} must be a repo-relative path string")
+                        elif val.strip() and not is_repo_relative_path(val):
+                            err(f"{where}: local_docs.{k} must be a clean repo-relative path (got {val!r})")
         if v.get("handback") == "ready":
             ld = local_docs if isinstance(local_docs, dict) else {}
             missing_docs = [k for k in LOCAL_DOCS if not str(ld.get(k, "")).strip()]
@@ -181,8 +209,9 @@ def check_vocab(all_ids):
             if not isinstance(agents_md, dict):
                 err(f"{where}: agents_md must be a mapping")
             else:
-                if not str(agents_md.get("path", "")).strip():
-                    err(f"{where}: agents_md.path must be a non-empty repo-relative path")
+                ap = agents_md.get("path", "")
+                if not is_repo_relative_path(ap):
+                    err(f"{where}: agents_md.path must be a clean repo-relative path (got {ap!r})")
                 for bk in ("references_kb_ssot", "inoculation_adopted"):
                     if bk in agents_md and not isinstance(agents_md[bk], bool):
                         err(f"{where}: agents_md.{bk} must be boolean")
