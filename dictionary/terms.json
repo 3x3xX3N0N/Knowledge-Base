@@ -665,6 +665,122 @@
         "rule.budget.monthly.cap"
       ],
       "status": "draft"
+    },
+    {
+      "id": "term.meta.index",
+      "pref_label": "index",
+      "alt_labels": [
+        "vocabulary index"
+      ],
+      "definition": "A list of locations: for each entry, a repository path (or URL) and one line saying which terms are defined there. An index points to definitions; it never defines a term itself.",
+      "datatype": "concept",
+      "measured_by": "vocab/<repo>.yaml index: entries; checked for path + what by check_dictionary.py",
+      "example": {
+        "path": "schemas/component.schema.json",
+        "what": "JSON Schema for catalog components"
+      },
+      "not_to_confuse_with": [
+        "term.meta.glossary",
+        "term.meta.dictionary",
+        "term.meta.codeowners",
+        "term.meta.llms_txt"
+      ],
+      "broader": "upper.Document",
+      "status": "frozen",
+      "contract_refs": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/15"
+      ]
+    },
+    {
+      "id": "term.meta.glossary",
+      "pref_label": "glossary",
+      "alt_labels": [
+        "glossary entry",
+        "term list"
+      ],
+      "definition": "Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts.",
+      "datatype": "concept",
+      "measured_by": "dictionary/terms.json and vocab/<repo>.yaml terms: entries in status draft",
+      "example": "context -> term.context.window_tokens | term.context.requested_tokens",
+      "not_to_confuse_with": [
+        "term.meta.index",
+        "term.meta.dictionary",
+        "term.meta.codeowners",
+        "term.meta.llms_txt"
+      ],
+      "broader": "upper.Document",
+      "status": "frozen",
+      "contract_refs": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/15"
+      ]
+    },
+    {
+      "id": "term.meta.dictionary",
+      "pref_label": "dictionary",
+      "alt_labels": [
+        "frozen dictionary"
+      ],
+      "definition": "The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means.",
+      "datatype": "concept",
+      "measured_by": "dictionary-gate CI check (scripts/check_dictionary.py --base)",
+      "example": "term.context.window_tokens with status frozen",
+      "not_to_confuse_with": [
+        "term.meta.index",
+        "term.meta.glossary",
+        "term.meta.codeowners",
+        "term.meta.llms_txt"
+      ],
+      "broader": "upper.Document",
+      "status": "frozen",
+      "contract_refs": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/15"
+      ]
+    },
+    {
+      "id": "term.meta.codeowners",
+      "pref_label": "CODEOWNERS",
+      "alt_labels": [
+        "code owners",
+        "gate holders"
+      ],
+      "definition": "The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate.",
+      "datatype": "concept",
+      "measured_by": ".github/CODEOWNERS plus branch protection requiring code-owner review",
+      "example": "/vocab/pick-your-ai-schema.yaml @Pick-Your-AI/lead-maintainers-schema",
+      "not_to_confuse_with": [
+        "term.meta.index",
+        "term.meta.glossary",
+        "term.meta.dictionary",
+        "term.meta.llms_txt"
+      ],
+      "broader": "upper.Rule",
+      "status": "frozen",
+      "contract_refs": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/15"
+      ]
+    },
+    {
+      "id": "term.meta.llms_txt",
+      "pref_label": "llms.txt",
+      "alt_labels": [
+        "llms-full.txt",
+        "agent entry point"
+      ],
+      "definition": "A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions.",
+      "datatype": "concept",
+      "measured_by": "HTTP 200 at <site>/llms.txt; data-quality#9 fixtures and CI check",
+      "example": "https://pickyour.ai/llms.txt",
+      "not_to_confuse_with": [
+        "term.meta.index",
+        "term.meta.glossary",
+        "term.meta.dictionary",
+        "term.meta.codeowners"
+      ],
+      "broader": "upper.Document",
+      "status": "frozen",
+      "contract_refs": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/15"
+      ]
     }
   ],
   "dictionary_version": "0.1.0-draft"
