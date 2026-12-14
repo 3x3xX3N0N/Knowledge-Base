@@ -4,12 +4,25 @@ Unprocessed research from [pick-your-ai-research](https://github.com/Pick-Your-A
 
 68 branches: 26 with an open PR, 12 with a PR closed without merging, 27 that never had a PR, 3 with commits after their PR merged. Nothing was dropped: each `changes.patch` rebuilds its branch tree exactly.
 
-## Flow
+## Status: waiting for the leads' retention decision
 
-1. Research is written on branches in the research repo.
-2. It lands here, untouched, under `research-intake/<topic>/<branch>/`.
-3. A reviewer processes it into the Knowledge-Base proper (dictionary, documents, tier notes), then sets `Status:` in that branch's `BRANCH.md` to `processed: <where it went>` and removes the folder in the same PR.
-4. The research repo keeps its own copy under `archive/branches/`, so there are two copies until processing finishes and one permanent archive after.
+Nothing here is accepted yet. Before this merges, the research and Knowledge-Base leads need to record:
+
+- whether the Knowledge-Base takes these branches in, and which ones
+- whether the research repo also keeps a copy (Pick-Your-AI/pick-your-ai-research#583), or neither copy is kept and the tip SHAs are the record
+- who processes each branch and where it goes
+
+The decision link goes in [`intake-ledger/README.md`](../intake-ledger/README.md) and in each ledger row's `decision_link`.
+
+## Provenance and attribution
+
+Every branch has a row in [`intake-ledger/pick-your-ai-research.json`](../intake-ledger/pick-your-ai-research.json), keyed by its tip commit (`source_revision`). Each row lists the fork point, the commit authors, the PR authors and PRs, and the license (MIT, from the research repo's LICENSE, copyright Pick Your AI contributors). The same details are in each `BRANCH.md`. Third-party material inside the copied files has not been reviewed.
+
+## Processing (once the decision allows it)
+
+1. Process the branch into the Knowledge-Base (dictionary, documents, tier notes).
+2. In the same PR, update the branch's ledger row: `disposition` (`processed`, `rejected` or `kept-in-research`), `destination` (link to the accepted file or PR), `decided_by` and `decision_link`.
+3. Then remove the branch folder. The ledger is outside `research-intake/`, so the status, the destination and the attribution stay after the folder is gone.
 
 Same layout as the research archive: `BRANCH.md` (metadata, deleted files), `files/` (branch version of each added or modified file), `changes.patch`. `manifest.json` for scripts. Branch cleanup in the research repo is proposed in [CLEANUP-PROPOSAL.md](CLEANUP-PROPOSAL.md) (`safe-to-delete.tsv` paths are relative to the research repo's `archive/branches/`).
 
