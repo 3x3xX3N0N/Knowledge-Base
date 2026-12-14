@@ -24,7 +24,7 @@ Every branch has a row in [`intake-ledger/pick-your-ai-research.json`](../intake
 2. In the same PR, update the branch's ledger row: `disposition` (`processed`, `rejected` or `kept-in-research`), `destination` (link to the accepted file or PR), `decided_by` and `decision_link`.
 3. Then remove the branch folder. The ledger is outside `research-intake/`, so the status, the destination and the attribution stay after the folder is gone.
 
-Same layout as the research archive: `BRANCH.md` (metadata, deleted files), `files/` (branch version of each added or modified file), `changes.patch`. `manifest.json` for scripts. Branch cleanup in the research repo is proposed in [CLEANUP-PROPOSAL.md](CLEANUP-PROPOSAL.md) (`safe-to-delete.tsv` paths are relative to the research repo's `archive/branches/`).
+Same layout as the research archive: `BRANCH.md` (metadata, deleted files), `files/` (branch version of each added or modified file), `changes.patch`. `manifest.json` for scripts.
 
 ## T0-configuration (13)
 
