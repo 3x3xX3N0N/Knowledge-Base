@@ -12,5 +12,4 @@
 - Against current main: conflict merge
 - Files: 103 added, 1 modified, 0 deleted
 
-`files/` holds the branch's version of every added or modified file, at the same path as in the repo.
-`changes.patch` is the full diff from the fork point (`git apply` it on that commit to rebuild the branch).
+**Metadata only in the Knowledge-Base.** This branch is a local-workspace backup that bundles the third-party CompleteTech `ai-usage-ledger-skill`, including logos its own `BRAND_ASSETS.md` excludes from MIT (see `../../RIGHTS-REVIEW.md`). Its files and patch are not copied here. The full copy is in the research repo at `archive/branches/process-and-docs/preservation__20261024__pickyour.ai-a8e85c/` (Pick-Your-AI/pick-your-ai-research#583), and the tip commit above stays fetchable.

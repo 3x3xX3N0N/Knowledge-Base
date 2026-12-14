@@ -818,12 +818,13 @@
   "pr_state": "no-pr",
   "license": "MIT (source repo LICENSE, copyright Pick Your AI contributors)",
   "permissions_note": "Covered by the source repo's MIT license as contributed there. Third-party material inside the files has not been reviewed.",
-  "intake_path": "research-intake/process-and-docs/preservation__20261024__pickyour.ai-a8e85c",
+  "intake_path": null,
   "research_archive_path": "archive/branches/process-and-docs/preservation__20261024__pickyour.ai-a8e85c",
   "disposition": "pending-lead-decision",
   "destination": null,
   "decided_by": null,
-  "decision_link": null
+  "decision_link": null,
+  "intake_note": "metadata only in KB: third-party CompleteTech workspace with non-MIT brand assets; full copy only in the research archive"
  },
  {
   "source_repo": "Pick-Your-AI/pick-your-ai-research",

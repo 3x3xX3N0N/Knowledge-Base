@@ -24,7 +24,9 @@ Every branch has a row in [`intake-ledger/pick-your-ai-research.json`](../intake
 2. In the same PR, update the branch's ledger row: `disposition` (`processed`, `rejected` or `kept-in-research`), `destination` (link to the accepted file or PR), `decided_by` and `decision_link`.
 3. Then remove the branch folder. The ledger is outside `research-intake/`, so the status, the destination and the attribution stay after the folder is gone.
 
-Same layout as the research archive: `BRANCH.md` (metadata, deleted files), `files/` (branch version of each added or modified file), `changes.patch`. `manifest.json` for scripts.
+Same layout as the research archive (one exception: `preservation/20261024/pickyour.ai-a8e85c` is metadata only, see its `BRANCH.md`). Agent config files (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `.mcp.json`, `.codex/`) are renamed to `*.archived` so agent tools working here do not load them as instructions; each `BRANCH.md` lists the renames.
+
+Layout: `BRANCH.md` (metadata, deleted files), `files/` (branch version of each added or modified file), `changes.patch`. `manifest.json` for scripts.
 
 ## T0-configuration (13)
 
