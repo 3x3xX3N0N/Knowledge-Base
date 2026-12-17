@@ -16,9 +16,9 @@ local_docs:
 
 index:
   - path: INDEX.md
-    what: Location inventory of where the bridge's terms are defined (bridge issue #9).
+    what: "Location inventory of where the bridge's terms are defined (bridge issue #9)."
   - path: GLOSSARY.md
-    what: Draft local glossary with proposed term IDs, upper classes and tested source citations (bridge issue #10).
+    what: "Draft local glossary with proposed term IDs, upper classes and tested source citations (bridge issue #10)."
   - path: README.md
     what: Main source of behaviour and terms (team mapping, reporting lines, staffing badges, mailboxes, account links).
   - path: bridge/sync.py
